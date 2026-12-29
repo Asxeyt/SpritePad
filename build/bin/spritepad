@@ -1,0 +1,13 @@
+#!/bin/sh
+# SpritePad'i penceresiz, komut satırı aracı olarak çalıştırır.
+# Her yerden kullanmak için: sudo ln -s "/Applications/SpritePad.app/Contents/Resources/bin/spritepad" /usr/local/bin/spritepad
+file="$0"
+while [ -L "$file" ]; do
+  link="$(readlink "$file")"
+  case "$link" in
+    /*) file="$link" ;;
+    *) file="$(dirname "$file")/$link" ;;
+  esac
+done
+contents="$(cd "$(dirname "$file")/../.." && pwd)"
+ELECTRON_RUN_AS_NODE=1 exec "$contents/MacOS/SpritePad" "$contents/Resources/app.asar/out/main/cli.js" "$@"

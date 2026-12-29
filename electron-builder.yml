@@ -1,0 +1,50 @@
+# Kurulum paketleri. Program imzalı değildir; imza için ücretli geliştirici hesabı gerekir.
+appId: app.spritepad.editor
+productName: SpritePad
+copyright: Copyright © 2026 Asxeyt
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: build/bin
+    to: bin
+  - from: out/renderer/licenses.md
+    to: LICENSES.packages.md
+  - from: build/LICENSE.lua.txt
+    to: LICENSE.lua.txt
+electronLanguages: [en, tr]
+npmRebuild: false
+publish: null
+
+mac:
+  category: public.app-category.graphics-design
+  icon: build/icon.png
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  # Kimliksiz (ad-hoc) imza: Apple Silicon'da hiç imzasız program açılmaz.
+  identity: "-"
+  hardenedRuntime: false
+  fileAssociations:
+    - { ext: [aseprite, ase], name: Aseprite çizimi, role: Editor, rank: Default }
+    - { ext: [png, gif, jpg, jpeg, bmp, tga, pcx, flc], name: Görsel, role: Editor, rank: Alternate }
+dmg:
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+  # Görsel dosyalarına karışmaz; kullanıcı isterse "Birlikte aç" ile seçer.
+  fileAssociations:
+    - { ext: [aseprite, ase], name: Aseprite çizimi }
+nsis:
+  artifactName: ${productName}-${version}-windows-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerLanguages: [tr_TR, en_US]

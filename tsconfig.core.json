@@ -1,0 +1,6 @@
+{
+  // Çekirdek DOM, Node ve Electron türlerini görmez; arayüze bağlanırsa bu denetim hata verir.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2024"], "types": [] },
+  "include": ["src/core", "src/commands", "src/i18n", "src/io", "src/settings", "src/script", "src/cli"]
+}

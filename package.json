@@ -1,0 +1,43 @@
+{
+  "name": "spritepad",
+  "productName": "SpritePad",
+  "version": "0.11.0",
+  "private": true,
+  "description": "Pixel art, animation and tilemap editor",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "postinstall": "install-electron",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.core.json",
+    "test:e2e": "electron-vite build && playwright test",
+    "icon": "electron-vite build && electron . --batch --script build/icon.lua",
+    "dist:mac": "electron-vite build && electron-builder --mac",
+    "dist:win": "electron-vite build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "fast-png": "^8.0.0",
+    "fflate": "^0.8.4",
+    "jpeg-js": "^0.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wasmoon": "^1.16.0",
+    "zustand": "^5.1.1"
+  },
+  "author": "Asxeyt"
+}
